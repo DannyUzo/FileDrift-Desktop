@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Ignore build artifacts
+/release
+/dist
+*.asar
+*.exe
+*.dmg
+*.snap
+*.pak
+
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
