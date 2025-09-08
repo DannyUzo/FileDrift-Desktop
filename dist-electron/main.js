@@ -8,12 +8,12 @@ import require$$3 from "events";
 import require$$0$1 from "buffer";
 import require$$1$1 from "dgram";
 import require$$0$4 from "crypto";
+import require$$4, { fileURLToPath } from "url";
 import require$$0$2 from "constants";
 import require$$0$3 from "stream";
 import require$$5 from "assert";
 import require$$1$6 from "child_process";
 import require$$1$3 from "tty";
-import require$$4, { fileURLToPath } from "url";
 import require$$1$4 from "string_decoder";
 import require$$14 from "zlib";
 import require$$4$1 from "http";
@@ -17253,6 +17253,8 @@ NsisUpdater$1.NsisUpdater = NsisUpdater;
     }
   });
 })(main$1);
+const pkg = /* @__PURE__ */ getDefaultExportFromCjs(main$1);
+const { autoUpdater } = pkg;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 let mainWindow = null;
@@ -17264,22 +17266,22 @@ let bon = bonjour$1();
 let controlServer = null;
 let bonService = null;
 const pendingRequests = /* @__PURE__ */ new Map();
-main$1.autoUpdater.checkForUpdatesAndNotify();
-main$1.autoUpdater.on("update-available", () => {
+autoUpdater.checkForUpdatesAndNotify();
+autoUpdater.on("update-available", () => {
   dialog.showMessageBox({
     type: "info",
     title: "Update Available",
     message: "A new version of FileDrift is downloading..."
   });
 });
-main$1.autoUpdater.on("update-downloaded", () => {
+autoUpdater.on("update-downloaded", () => {
   dialog.showMessageBox({
     type: "info",
     title: "Update Ready",
     message: "Install now?",
     buttons: ["Restart", "Later"]
   }).then((result) => {
-    if (result.response === 0) main$1.autoUpdater.quitAndInstall();
+    if (result.response === 0) autoUpdater.quitAndInstall();
   });
 });
 function getOrCreateDeviceId() {
