@@ -6,9 +6,10 @@ import os from "os";
 import fs from "fs";
 import bonjour from "bonjour";
 import crypto from "crypto";
-import { autoUpdater } from "electron-updater";
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import pkg from 'electron-updater';
+const { autoUpdater } = pkg;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
