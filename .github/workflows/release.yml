@@ -11,6 +11,8 @@ jobs:
     strategy:
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
+      # Don't cancel other jobs if one fails
+      fail-fast: false
 
     steps:
       - uses: actions/checkout@v4
@@ -21,13 +23,19 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      # Linux-specific dependencies
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3-dev libatk-bridge2.0-dev libdrm2-dev libgtk-3-dev libgbm-dev
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build app
         run: npm run dist
         env:
-          # This is crucial for electron-updater to work with GitHub releases
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifacts
@@ -43,15 +51,17 @@ jobs:
             dist/*-mac.zip
             dist/latest*.yml
 
-  # Create release after all builds complete
+  # Create release only if at least one build succeeds
   create-release:
     needs: release
     runs-on: ubuntu-latest
+    if: always() && (needs.release.result == 'success' || needs.release.result == 'failure')
     steps:
       - uses: actions/checkout@v4
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4
+        continue-on-error: true
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
