@@ -48,13 +48,13 @@ jobs:
         with:
           name: ${{ matrix.os }}-build
           path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-            dist/*.deb
-            dist/*.rpm
-            dist/*-mac.zip
-            dist/latest*.yml
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/*-mac.zip
+            release/latest*.yml
 
   # Create release only if at least one build succeeds
   create-release:
