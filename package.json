@@ -1,7 +1,9 @@
 {
-  "name": "filedrift-desktop-react-ts",
+  "name": "filedrift-desktop-v2",
+  "description": "FileDrift Desktop Application",
+  "author": "Your Name <your.email@example.com>",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.3",
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {

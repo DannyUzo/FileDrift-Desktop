@@ -8,8 +8,8 @@ import bonjour from "bonjour";
 import crypto from "crypto";
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
-import pkg from 'electron-updater';
-const { autoUpdater } = pkg;
+// import pkg from 'electron-updater';
+// const { autoUpdater } = pkg;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 let mainWindow = null;
@@ -22,25 +22,24 @@ let controlServer = null; // for sender role
 let bonService = null;
 const pendingRequests = new Map(); // requestId -> { receiverHost, receiverPort, from }
 // On app ready
-autoUpdater.checkForUpdatesAndNotify();
-autoUpdater.on("update-available", () => {
-    dialog.showMessageBox({
-        type: "info",
-        title: "Update Available",
-        message: "A new version of FileDrift is downloading..."
-    });
-});
-autoUpdater.on("update-downloaded", () => {
-    dialog.showMessageBox({
-        type: "info",
-        title: "Update Ready",
-        message: "Install now?",
-        buttons: ["Restart", "Later"]
-    }).then(result => {
-        if (result.response === 0)
-            autoUpdater.quitAndInstall();
-    });
-});
+// autoUpdater.checkForUpdatesAndNotify();
+// autoUpdater.on("update-available", () => {
+//   dialog.showMessageBox({
+//     type: "info",
+//     title: "Update Available",
+//     message: "A new version of FileDrift is downloading..."
+//   });
+// });
+// autoUpdater.on("update-downloaded", () => {
+//   dialog.showMessageBox({
+//     type: "info",
+//     title: "Update Ready",
+//     message: "Install now?",
+//     buttons: ["Restart", "Later"]
+//   }).then(result => {
+//     if (result.response === 0) autoUpdater.quitAndInstall();
+//   });
+// });
 function getOrCreateDeviceId() {
     const deviceIdPath = path.join(app.getPath("userData"), "device-id");
     try {

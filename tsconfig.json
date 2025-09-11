@@ -3,16 +3,20 @@
     "target": "ES2020",
     "useDefineForClassFields": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
+    "module": "commonjs",
     "skipLibCheck": true,
 
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
+    /* Node.js resolution for Electron */
+    "moduleResolution": "node",          // ← Changed from "bundler"
+    "allowImportingTsExtensions": false, // ← Changed from true
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+
+    /* Enable interop for mixed modules */
+    "esModuleInterop": true,             // ← Added
+    "allowSyntheticDefaultImports": true, // ← Added
 
     /* Linting */
     "strict": true,
